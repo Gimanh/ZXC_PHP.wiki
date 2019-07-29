@@ -1,5 +1,5 @@
 # Simple example  
-https://github.com/Gimanh/ZXC_PHP/tree/examples
+Branch with example - https://github.com/Gimanh/ZXC_PHP/tree/examples
 
 ***
 
