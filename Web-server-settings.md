@@ -22,7 +22,7 @@ DocumentRoot "/var/www/html"
 </Directory>
 ```
 # IIS
-* Download and install URL Rewrite module for IIS 
+* Download and install [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module for IIS 
 * Create `web.config` in your application root near `index.php` with the following content (see below) 
 
 ```
