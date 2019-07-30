@@ -1,6 +1,6 @@
 # Apache2
 
-* Add .htaccess with `index.php` activate URL rewrite module
+* Add .htaccess in your application root near `index.php` with the following content (see below) activate URL rewrite module  
 
 ```
 RewriteEngine On
@@ -20,4 +20,27 @@ DocumentRoot "/var/www/html"
     Order allow,deny
     Allow from All
 </Directory>
+```
+# IIS
+* Download and install URL Rewrite module for IIS 
+* Create `web.config` in your application root near `index.php` with the following content (see below) 
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>  
+  <system.webServer>
+    <rewrite>
+      <rules>
+        <rule name="Application" stopProcessing="true">
+          <match url=".*" ignoreCase="false" />
+          <conditions logicalGrouping="MatchAll">
+            <add input="{REQUEST_FILENAME}" matchType="IsFile" ignoreCase="false" negate="true" />
+            <add input="{REQUEST_FILENAME}" matchType="IsDirectory" ignoreCase="false" negate="true" />
+          </conditions>
+          <action type="Rewrite" url="index.php" appendQueryString="true" />
+        </rule>
+      </rules>
+    </rewrite>
+  </system.webServer>
+</configuration>
 ```
