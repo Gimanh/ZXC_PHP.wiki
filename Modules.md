@@ -19,9 +19,9 @@ Every config must be located in `ZXC/Module` section.
                 'fromEmail' => 'zxcphptestf@mail.com'
             ]
         ]
+        ....
+        //Othe module config
     ]
-    ....
-    //Othe module config
 ]
 
 ```
