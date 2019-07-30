@@ -31,3 +31,4 @@ Every config must be located in `ZXC/Module` section.
 # Mailer (SMTP)
 # Logger
 # Session
+# How create module
