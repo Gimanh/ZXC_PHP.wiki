@@ -39,3 +39,5 @@ Every config for module is associative array which must have 2 keys `class` and 
 `class` - lets know which class will be called for initialise.  
 `options` - lets know which options will be used for module instance.  
 Every module config must be located in `ZXC/Module` section.  
+
+# Class ZXC\Native\Config
