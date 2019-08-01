@@ -24,7 +24,7 @@ public function hello(ServerRequest $request, Response $response)
 First section is `HTTP METHOD` second is `URI PATH` third is Class and method `Class:methodName` separated with `:` separator.
 
 Example   
-`GET|/|Class:getIndex` - for base path by the `GET` method will call method `methodName` from class `Class`
+`GET|/|Class:getIndex` - for `/` path by the `GET` method  ZXC_PHP will create instance of `Class` and call method `methodName`.  
 `POST|/fetch/private/data|Class:fetchPrivateData`  
 `HTTP METHOD | ROUTE | {optional section} Class:methodName`  
 
