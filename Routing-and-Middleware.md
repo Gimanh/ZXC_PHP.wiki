@@ -1,12 +1,8 @@
 # Description  
 `ZXC_PHP` support `PSR-7 HTTP` message implementation.  
-
-All routes for `ZXC_PHP` must be defined in config file `ZXC/Router/routes`. 
+You can define application routes using config file all routes for `ZXC_PHP` 
+must be defined in config file `ZXC/Router/routes`. 
 Route item is associative array with two keys `before` and `route`.  
-
-`before` `{ array | callable }` - this key allows you set you middleware for route.  
-`route` `{ string }` - this key allows you set route params.  
-
 Every route handler accept two required arguments `ServerRequestInterface $request`, `ResponseInterface $response`, `$params` 
 third arguments is optional and isset named parameters from URI.  
  
@@ -19,12 +15,29 @@ public function hello(ServerRequest $request, Response $response)
 }
 ```
 
-`route` has three sections with separator `|` first and second is required third is optional.   
-
+## Structure
+### Routes
+`ZXC/Router/routes` - is array with application routes  
+```php
+'ZXC' => [
+    'Router' => [
+        'routes' => [
+            [
+                'before' => ['auth'],
+                'route' => 'POST|/fetch/all/products|Application\App:fetchProducts'
+            ]
+        ]
+    ]
+],
+```  
+`before` `{ {string} array | callable }` - this key allows you set you middleware for route. 
+The execution order is as you specified in the array.
+`route` `{ string }` - this key allows you set route params.  
+Route structure `HTTP METHOD | ROUTE | {optional section} Class:methodName`   
+`route` - has three sections with separator `|` first and second is required third is optional.   
 First section is `HTTP METHOD` second is `URI PATH` third is Class and method `Class:methodName` separated with `:` separator.
 
 # Middleware 
-
 All middleware accepts three arguments 
 
 * Psr\Http\Message\RequestInterface $request
@@ -48,8 +61,10 @@ class MiddlewareAuth
 Middleware for ZXC_PHP must described in config file `ZXC/Router/middleware` see example below.  
 Defined middleware you can use in route section `before`.  
 
+# Allowed HTTP methods
+`ZXC_PHP` will accepts only defined methods in config file `ZXC/Router/methods`
 
-# Example   
+# Examples   
 `GET|/|Class:getIndex` - for `/` path by the `GET` method  ZXC_PHP will create instance of `Class` and call method `methodName`.  
 `POST|/fetch/private/data|Class:fetchPrivateData`  
 `HTTP METHOD | ROUTE | {optional section} Class:methodName`  
@@ -80,10 +95,3 @@ Defined middleware you can use in route section `before`.
     ]
 ],
 ```
-
- 
-
-## Structure
-## Callbacks
-## Middleware
-## Allowed HTTP methods
